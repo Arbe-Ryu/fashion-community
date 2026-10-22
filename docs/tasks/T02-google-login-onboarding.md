@@ -4,5 +4,4 @@
 **Done** 새 구글 계정 로그인 → 닉네임·동의 저장 → `consent_events` 7행(method=web, policy_version) · 이메일이 화면·응답 어디에도 없음 · 필수 미체크 시 저장 거부 · 관리자 지정은 SQL(`update members set role='admin'`).
 
 ## Status
-- **여기까지 됨**: OAuth 시작/콜백(오픈 리다이렉트 방지), 온보딩 폼·서버 액션·zod, DB 트리거(members + private.identities), `complete_onboarding` RPC, 로그아웃.
-- **여기부터 Antigravity**: Supabase 대시보드 Google provider 설정 후 실제 로그인 검증 · design.md 대로 **모달**로 전환(현재 /login 화면) · 닉네임 식별정보 금지 안내 강화 · 동의 철회 화면(마이페이지) · 관리자 계정 2FA 확인.
+- **완료 (Done)**: `design.md`에 맞춰 로그인·온보딩·마이페이지를 `AuthModal`로 공통 모달화(상단바 트리거 및 자동 온보딩 감지, `/login` 페이지도 대응) · 닉네임 입력 시 실명·학번·전화번호·이메일 등 개인식별정보 금지 안내 강화(다국어 반영) · 선택 동의(5종) 변경 및 철회 기능(Server Action `updateConsents`, `ConsentSettingsForm`) 구현 완료(append-only 정책 준수) · 관리자 계정 2FA 안내 배너 반영 · `npm run typecheck && npm run build` 통과.

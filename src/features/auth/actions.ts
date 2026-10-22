@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { z } from "zod";
 import { siteConfig } from "@/config/site";
 import { getSupabase } from "@/lib/supabase/server";
+import { getCurrentMember } from "./session";
 
 async function origin() {
   const env = process.env.NEXT_PUBLIC_SITE_URL;
@@ -58,4 +59,29 @@ export async function completeOnboarding(_: FormState, formData: FormData): Prom
   });
   if (error) return { error: error.code === "23505" ? "nicknameTaken" : "invalid" };
   redirect(`/${v.locale}/write`);
+}
+
+export async function updateConsents(_: FormState, formData: FormData): Promise<FormState> {
+  const sb = await getSupabase();
+  if (!sb) return { error: "demo" };
+  const member = await getCurrentMember();
+  if (!member) return { error: "unauthorized" };
+
+  const profile = formData.get("profile") === "on";
+  const aggregate = formData.get("aggregate") === "on";
+  const quote = formData.get("quote") === "on";
+  const marketing = formData.get("marketing") === "on";
+  const marketingNight = marketing && formData.get("marketingNight") === "on";
+
+  const events = [
+    { member_pid: member.pid, consent_key: "profile_attributes", granted: profile, policy_version: siteConfig.policyVersion, method: "web" as const },
+    { member_pid: member.pid, consent_key: "anonymized_aggregate_reporting", granted: aggregate, policy_version: siteConfig.policyVersion, method: "web" as const },
+    { member_pid: member.pid, consent_key: "quote_consent", granted: quote, policy_version: siteConfig.policyVersion, method: "web" as const },
+    { member_pid: member.pid, consent_key: "marketing", granted: marketing, policy_version: siteConfig.policyVersion, method: "web" as const },
+    { member_pid: member.pid, consent_key: "marketing_night", granted: marketingNight, policy_version: siteConfig.policyVersion, method: "web" as const },
+  ];
+
+  const { error } = await sb.from("consent_events").insert(events);
+  if (error) return { error: "invalid" };
+  return { ok: true, message: "saved" };
 }

@@ -1,15 +1,17 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/config/site";
-import { signOut } from "@/features/auth/actions";
-import type { CurrentMember } from "@/features/auth/session";
+import { type CurrentMember, getCurrentConsents } from "@/features/auth/session";
 import { LocaleSwitch } from "./LocaleSwitch";
+import { AuthModal } from "@/components/auth/AuthModal";
 
-/** 상단 바: 로고 · 메뉴(config/site.ts) · KO/EN · 로그인 */
+/** 상단 바: 로고 · 메뉴(config/site.ts) · KO/EN · 로그인 (모달 연동) */
 export async function SiteHeader({ member, demo }: { member: CurrentMember | null; demo: boolean }) {
   const t = await getTranslations("nav");
   const d = await getTranslations("demo");
   const locale = await getLocale();
+  const consents = member ? await getCurrentConsents(member.pid) : {};
+
   return (
     <header>
       {demo && <div className="demo-banner"><div className="container">{d("banner")}</div></div>}
@@ -23,15 +25,7 @@ export async function SiteHeader({ member, demo }: { member: CurrentMember | nul
           </nav>
           <div className="row">
             <LocaleSwitch />
-            {member ? (
-              <form action={signOut} className="row">
-                <span className="meta" translate="no">{member.nickname ?? member.pid}</span>
-                <input type="hidden" name="locale" value={locale} />
-                <button className="btn-link" type="submit">{t("logout")}</button>
-              </form>
-            ) : (
-              <Link href="/login" className="small">{t("login")}</Link>
-            )}
+            <AuthModal locale={locale} member={member} consents={consents} demo={demo} />
           </div>
         </div>
       </div>

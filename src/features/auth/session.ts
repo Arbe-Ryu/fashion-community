@@ -24,3 +24,19 @@ export async function requireAdmin() {
   if (m.role !== "admin") throw new Error("forbidden");
   return m;
 }
+
+/** 회원의 현재 동의 상태 (current_consents 뷰 조회) */
+export async function getCurrentConsents(memberPid: string): Promise<Record<string, boolean>> {
+  const sb = await getSupabase();
+  if (!sb) return {};
+  const { data } = await sb
+    .from("current_consents")
+    .select("consent_key, granted")
+    .eq("member_pid", memberPid);
+  if (!data) return {};
+  const consents: Record<string, boolean> = {};
+  for (const row of data as { consent_key: string; granted: boolean }[]) {
+    consents[row.consent_key] = row.granted;
+  }
+  return consents;
+}

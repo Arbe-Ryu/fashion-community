@@ -172,7 +172,7 @@
  "onboarding": {
   "title": "Nickname · consent",
   "nickname": "Public nickname",
-  "nicknameHint": "2–20 chars · letters/numbers/Korean/_ . - · no real names or emails",
+  "nicknameHint": "2–20 chars · Do NOT use real name, student ID, phone, or email (subject to review)",
   "required": "Required",
   "optional": "Optional (off by default)",
   "terms": "I agree to the Terms and Privacy Policy.",
@@ -184,6 +184,14 @@
   "submit": "Get started",
   "profile": "Collect my age band, occupation and country.",
   "marketingNight": "Receive ads at night (21:00–08:00)."
+ },
+ "myConsent": {
+  "title": "Consent Settings · My Page",
+  "description": "You can change or revoke optional consents at any time. Revoked consents are immediately excluded from future reports.",
+  "saved": "Consent settings updated.",
+  "admin2faNotice": "Notice: Admin accounts are strongly advised to enable Two-Factor Authentication (2FA).",
+  "close": "Close",
+  "update": "Save Consent Settings"
  },
  "admin": {
   "title": "Admin",
