@@ -7,7 +7,7 @@ import type { ArchiveRepo, Opinion, Session, TagDef, Topic } from "./types";
 const SESSION_SELECT = `id, archive_no, title, format, held_on, summary, summary_lang, is_sample,
   topic:topics(id, topic_type, name, slug, is_sample),
   opinions(id, session_id, topic_id, source, author_pid, entered_by, body, lang, overall, stance, purchase_intent, changed,
-    quote_consent, is_sample, created_at, member:members(nickname),
+    quote_consent, is_sample, created_at, member:members!author_pid(nickname),
     opinion_tags(tag_id, score, status, origin, confidence, tag:tags(axis, key)))`;
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
