@@ -159,7 +159,15 @@
   "saved": "Saved. Auto suggestions (pending operator review): {tags}",
   "demoSaved": "Demo mode: not saved. Auto suggestions: {tags}",
   "loginRequired": "Please sign in and accept the terms to write.",
-  "preview": "Preview"
+  "preview": "Preview",
+  "f02Custom": "+ Propose new topic",
+  "f02CustomName": "New topic name",
+  "f02CustomType": "Topic type",
+  "previewToggle": "Preview before submit",
+  "previewHide": "Close preview",
+  "previewTitle": "Session Detail Cell Preview",
+  "pendingReview": "Pending Review",
+  "pendingTopicNotice": "New proposed topic will be listed after operator approval."
  },
  "login": {
   "title": "Sign in",

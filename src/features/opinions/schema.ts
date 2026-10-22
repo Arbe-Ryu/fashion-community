@@ -6,7 +6,9 @@ import { PURCHASE_INTENTS, SOURCES, STANCES, TAG_AXES } from "@/features/taxonom
 export const opinionSchema = z.object({
   sessionId: z.uuid().optional().or(z.literal("").transform(() => undefined)),   // 01 session_id
   source: z.enum(SOURCES).exclude(["admin_input"]),                                // 01 source (자동: 세션 형식)
-  topicId: z.uuid(),                                                               // 02 subject
+  topicId: z.string().min(1),                                                      // 02 subject (UUID 또는 'custom')
+  customTopicName: z.string().trim().min(1).max(60).optional(),
+  customTopicType: z.enum(["brand", "content", "theme"]).optional(),
   overall: z.coerce.number().int().min(1).max(5),                                  // 03 overall
   stance: z.enum(STANCES),                                                         // 04 stance
   aspects: z.record(z.enum(TAG_AXES.aspect), z.coerce.number().int().min(1).max(5))
@@ -36,7 +38,9 @@ export function fromFormData(fd: FormData) {
   return {
     sessionId: str("sessionId") ?? "",
     source: str("source") ?? "web_member",
-    topicId: str("topicId"),
+    topicId: str("topicId") ?? "",
+    customTopicName: str("customTopicName"),
+    customTopicType: str("customTopicType") as "brand" | "content" | "theme" | undefined,
     overall: str("overall"),
     stance: str("stance"),
     aspects,

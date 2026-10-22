@@ -159,7 +159,15 @@
   "saved": "저장했어요. 자동 분류 제안(운영자 확정 전): {tags}",
   "demoSaved": "데모 모드라 저장하지 않았어요. 자동 분류 제안: {tags}",
   "loginRequired": "의견을 쓰려면 로그인과 동의가 필요해요.",
-  "preview": "미리보기"
+  "preview": "미리보기",
+  "f02Custom": "+ 직접 입력 (검수 대기)",
+  "f02CustomName": "새 주제명",
+  "f02CustomType": "주제 유형",
+  "previewToggle": "제출 전 미리보기",
+  "previewHide": "미리보기 닫기",
+  "previewTitle": "세션 상세 한 칸 미리보기",
+  "pendingReview": "검토 대기",
+  "pendingTopicNotice": "새 주제는 운영자 검수(approved) 후 목록에 정식 반영됩니다."
  },
  "login": {
   "title": "로그인",
