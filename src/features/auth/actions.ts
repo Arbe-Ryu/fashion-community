@@ -1,0 +1,61 @@
+"use server";
+import { redirect } from "next/navigation";
+import { headers } from "next/headers";
+import { z } from "zod";
+import { siteConfig } from "@/config/site";
+import { getSupabase } from "@/lib/supabase/server";
+
+async function origin() {
+  const env = process.env.NEXT_PUBLIC_SITE_URL;
+  if (env) return env.replace(/\/$/, "");
+  const h = await headers();
+  return `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host")}`;
+}
+
+export async function signInWithGoogle(formData: FormData) {
+  const locale = z.enum(siteConfig.locales).catch("ko").parse(formData.get("locale"));
+  const sb = await getSupabase();
+  if (!sb) redirect(`/${locale}/login?demo=1`);
+  const { data, error } = await sb.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: `${await origin()}/auth/callback?next=/${locale}/login`, scopes: "openid email" },
+  });
+  if (error || !data.url) redirect(`/${locale}/login?error=oauth`);
+  redirect(data.url);
+}
+
+export async function signOut(formData: FormData) {
+  const locale = z.enum(siteConfig.locales).catch("ko").parse(formData.get("locale"));
+  const sb = await getSupabase();
+  await sb?.auth.signOut();
+  redirect(`/${locale}`);
+}
+
+const onboardingSchema = z.object({
+  locale: z.enum(siteConfig.locales),
+  nickname: z.string().trim().regex(/^[0-9A-Za-z가-힣_.-]{2,20}$/),
+  terms: z.literal("on"),
+  age14: z.literal("on"),
+  aggregate: z.literal("on").optional(),
+  quote: z.literal("on").optional(),
+  marketing: z.literal("on").optional(),
+  marketingNight: z.literal("on").optional(),
+  profile: z.literal("on").optional(),
+});
+
+export type FormState = { ok?: boolean; error?: string; message?: string };
+
+export async function completeOnboarding(_: FormState, formData: FormData): Promise<FormState> {
+  const parsed = onboardingSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) return { error: "invalid" };
+  const sb = await getSupabase();
+  if (!sb) return { error: "demo" };
+  const v = parsed.data;
+  const { error } = await sb.rpc("complete_onboarding", {
+    p_nickname: v.nickname, p_terms: true, p_age_14_plus: true,
+    p_aggregate: v.aggregate === "on", p_quote: v.quote === "on", p_marketing: v.marketing === "on", p_marketing_night: v.marketingNight === "on", p_profile: v.profile === "on",
+    p_policy_version: siteConfig.policyVersion, p_locale: v.locale,
+  });
+  if (error) return { error: error.code === "23505" ? "nicknameTaken" : "invalid" };
+  redirect(`/${v.locale}/write`);
+}

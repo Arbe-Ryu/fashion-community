@@ -1,0 +1,237 @@
+{
+ "meta": {
+  "title": "Opinion Archive",
+  "description": "An archive of fashion opinions on brands, contents and themes"
+ },
+ "nav": {
+  "archive": "Archive",
+  "write": "Write",
+  "admin": "Admin",
+  "login": "Sign in",
+  "logout": "Sign out",
+  "language": "Language"
+ },
+ "demo": {
+  "banner": "Demo mode · No Supabase keys, showing sample data (nothing is saved)."
+ },
+ "landing": {
+  "kicker": "FASHION OPINION ARCHIVE",
+  "title": "One subject. Many opinions.",
+  "lead": "We record what people say about a single brand, content or theme at our sessions, and file it by aspect.",
+  "cta": "Browse the archive",
+  "recent": "Recent sessions",
+  "channels": "Channels"
+ },
+ "channel": {
+  "brand": "Brands",
+  "content": "Contents",
+  "theme": "Themes"
+ },
+ "archive": {
+  "title": "Archive",
+  "filters": "Filters",
+  "all": "All",
+  "topicType": "Topic type",
+  "topic": "Brand / topic",
+  "aspect": "Aspect",
+  "reason": "Reason",
+  "season": "Season",
+  "source": "Source",
+  "search": "Search",
+  "apply": "Apply",
+  "clear": "Clear",
+  "no": "No.",
+  "sessionTitle": "Title",
+  "participants": "People",
+  "date": "Date",
+  "tags": "Tags",
+  "empty": "No sessions match.",
+  "count": "{count} sessions"
+ },
+ "session": {
+  "meta": "Record",
+  "format": "Format",
+  "summary": "Editor's summary",
+  "matrix": "Aspect × participant",
+  "participant": "Participant",
+  "overall": "Overall",
+  "stance": "Stance",
+  "comment": "Opinion",
+  "tagSummary": "Reason tags",
+  "notFound": "Session not found.",
+  "changed": "Changed after discussion",
+  "quoteOk": "Quote OK",
+  "belowThreshold": "{count} participants · figures shown from {min}+",
+  "suggested": "suggested",
+  "confirmed": "confirmed",
+  "original": "Original",
+  "privateParticipants": "{count} private participants (aggregates only)"
+ },
+ "source": {
+  "offline": "Offline",
+  "video": "Video",
+  "web_member": "Web",
+  "admin_input": "Operator input"
+ },
+ "topicType": {
+  "brand": "Brand",
+  "content": "Content",
+  "theme": "Theme"
+ },
+ "stance": {
+  "positive": "Positive",
+  "neutral": "Neutral",
+  "negative": "Negative"
+ },
+ "intent": {
+  "would_buy": "Would buy",
+  "considering": "Considering",
+  "would_not_buy": "Would not buy"
+ },
+ "tags": {
+  "category": {
+   "outer": "Outerwear",
+   "top": "Tops",
+   "bottom": "Bottoms",
+   "dress": "Dresses",
+   "shoes": "Shoes",
+   "bag": "Bags",
+   "accessory": "Accessories",
+   "beauty": "Beauty",
+   "overall_style": "Overall style"
+  },
+  "aspect": {
+   "design": "Design",
+   "fit": "Fit",
+   "material": "Material",
+   "price": "Price",
+   "brand_image": "Brand image",
+   "store_experience": "Store experience",
+   "sustainability": "Sustainability"
+  },
+  "reason": {
+   "silhouette": "Silhouette",
+   "color": "Color",
+   "detail": "Detail",
+   "comfort": "Comfort",
+   "value_for_price": "Value for price",
+   "rarity": "Rarity",
+   "brand_story": "Brand story",
+   "everyday_use": "Everyday use",
+   "trend_fit": "Trend fit",
+   "easy_styling": "Easy to style",
+   "sustainability_reason": "Sustainability",
+   "store_service": "Store & service"
+  },
+  "sentiment": {
+   "positive": "Positive",
+   "neutral": "Neutral",
+   "negative": "Negative",
+   "mixed": "Mixed"
+  },
+  "season": {
+   "ss": "SS",
+   "fw": "FW",
+   "spring": "Spring",
+   "summer": "Summer",
+   "fall": "Fall",
+   "winter": "Winter",
+   "all_season": "All season"
+  }
+ },
+ "form": {
+  "title": "Write an opinion",
+  "f01": "Session",
+  "f02": "Subject (brand / content / theme)",
+  "f03": "Overall (1–5)",
+  "f04": "Stance",
+  "f05": "Aspects · score (1–3)",
+  "f06": "Reason tags (1–3)",
+  "f06other": "Not in the list? (30 chars, not aggregated)",
+  "f07": "Opinion (300 chars)",
+  "f08": "Purchase intent (optional)",
+  "f09": "My opinion changed after the discussion",
+  "f10": "Photo (after face-exposure policy is decided)",
+  "f11": "You may quote this opinion with my nickname on the web, in reports and on Instagram (optional)",
+  "lang": "Written in",
+  "none": "None",
+  "submit": "Save",
+  "saved": "Saved. Auto suggestions (pending operator review): {tags}",
+  "demoSaved": "Demo mode: not saved. Auto suggestions: {tags}",
+  "loginRequired": "Please sign in and accept the terms to write.",
+  "preview": "Preview"
+ },
+ "login": {
+  "title": "Sign in",
+  "lead": "Google is used only to verify you. Only your anonymous nickname is shown; your email is never public.",
+  "google": "Continue with Google",
+  "demo": "Sign-in is unavailable in demo mode. Set the Supabase keys (README).",
+  "error": "Sign-in failed. Please try again.",
+  "signedIn": "Signed in as {nickname}"
+ },
+ "onboarding": {
+  "title": "Nickname · consent",
+  "nickname": "Public nickname",
+  "nicknameHint": "2–20 chars · letters/numbers/Korean/_ . - · no real names or emails",
+  "required": "Required",
+  "optional": "Optional (off by default)",
+  "terms": "I agree to the Terms and Privacy Policy.",
+  "age14": "I am 14 or older.",
+  "aggregate": "Use my opinions in anonymized aggregate brand reports.",
+  "quote": "Quote my opinions with my nickname on the web and Instagram.",
+  "marketing": "Send me news and events.",
+  "notice": "Notice: we store your Google account, nickname and opinions; processing is outsourced to overseas providers incl. Google, Supabase and Vercel.",
+  "submit": "Get started",
+  "profile": "Collect my age band, occupation and country.",
+  "marketingNight": "Receive ads at night (21:00–08:00)."
+ },
+ "admin": {
+  "title": "Admin",
+  "forbidden": "Admins only.",
+  "sessions": "Create session",
+  "topic": "Topic",
+  "sessionTitle": "Title",
+  "format": "Format",
+  "date": "Date",
+  "location": "Location (optional)",
+  "published": "Published",
+  "create": "Create",
+  "bulk": "Bulk upload session opinions (CSV)",
+  "bulkHint": "Header: nickname,overall,stance,aspects,reasons,purchase_intent,quote_consent,comment,consents,signed_on · aspects=design:4|fit:3 · reasons=silhouette|color",
+  "upload": "Upload",
+  "review": "Review tag suggestions",
+  "confirm": "Confirm",
+  "reject": "Reject",
+  "noSuggestions": "No suggestions to review.",
+  "tagList": "Tag list",
+  "axis": "Axis",
+  "key": "Key",
+  "addTag": "Add tag",
+  "deprecate": "Deprecate",
+  "deprecated": "deprecated",
+  "demo": "Demo mode: read only.",
+  "done": "Done",
+  "proxy": "Operator entry (paper / PDF template participants)",
+  "proxyHint": "Transcribe templates from participants without Google accounts. Templates missing the 2 required checks cannot be entered. You are recorded as entered_by.",
+  "nickname": "Participant nickname (no real names, contacts or student IDs)",
+  "signedOn": "Date on template",
+  "paperConsents": "Consent checks on the template (method: paper_template)",
+  "save": "Save",
+  "bulkConsentHint": "Consent columns: consents=terms_of_service|age_14_plus|quote_consent… , signed_on=YYYY-MM-DD"
+ },
+ "errors": {
+  "invalid": "Please check your input.",
+  "rateLimited": "Too many posts. Try again shortly.",
+  "unauthorized": "Not allowed.",
+  "nicknameTaken": "That nickname is taken.",
+  "demo": "Nothing is saved in demo mode."
+ },
+ "footer": {
+  "note": "Prototype · sample data is marked [Sample]",
+  "translate": "The UI supports Korean/English; opinions are kept in their original language. Browser translation can help with other languages."
+ },
+ "common": {
+  "sample": "SAMPLE",
+  "anonymous": "former member"
+ }
+}

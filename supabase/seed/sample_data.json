@@ -1,0 +1,276 @@
+{
+  "_note": "예시 데이터입니다. 실제 응답이 아니며 is_sample=true는 집계·판매에서 제외합니다. 브랜드 'Northline'은 가상입니다.",
+  "sessions": [
+    {
+      "session_id": "S-0001",
+      "is_sample": true,
+      "title_ko": "[예시] 가상 브랜드 '노스라인' 26FW 아우터",
+      "title_en": "[Sample] Fictional brand 'Northline' 26FW outerwear",
+      "topic_type": "brand",
+      "topic_name": "Northline (가상)",
+      "category": [
+        "outer"
+      ],
+      "season": "fw",
+      "source": "offline",
+      "date": "2026-11-05",
+      "participants": 5
+    },
+    {
+      "session_id": "S-0002",
+      "is_sample": true,
+      "title_ko": "[예시] 테마: 캠퍼스 데일리룩의 와이드 팬츠",
+      "title_en": "[Sample] Theme: wide pants in campus daily looks",
+      "topic_type": "theme",
+      "topic_name": "와이드 팬츠",
+      "category": [
+        "bottom"
+      ],
+      "season": "fall",
+      "source": "video",
+      "date": "2026-11-12",
+      "participants": 5
+    }
+  ],
+  "opinions": [
+    {
+      "opinion_id": "O-0001",
+      "session_id": "S-0001",
+      "is_sample": true,
+      "member_nickname": "잿빛코트",
+      "source": "offline",
+      "overall": 4,
+      "stance": "positive",
+      "aspects": {
+        "design": 5,
+        "material": 4
+      },
+      "reasons": [
+        "silhouette",
+        "color"
+      ],
+      "purchase_intent": "considering",
+      "changed": false,
+      "quote_consent": true,
+      "comment": "어깨선이 떨어지는 실루엣이 깔끔하고 차콜 색이 겨울 내내 입기 좋아 보여요.",
+      "lang": "ko",
+      "tag_status": "confirmed",
+      "taxonomy_version": "1.0.0"
+    },
+    {
+      "opinion_id": "O-0002",
+      "session_id": "S-0001",
+      "is_sample": true,
+      "member_nickname": "실밥",
+      "source": "offline",
+      "overall": 3,
+      "stance": "neutral",
+      "aspects": {
+        "material": 3,
+        "price": 2
+      },
+      "reasons": [
+        "value_for_price",
+        "detail"
+      ],
+      "purchase_intent": "would_not_buy",
+      "changed": true,
+      "quote_consent": true,
+      "comment": "처음엔 좋았는데 안감 마감을 보고 나니 이 가격은 좀 부담돼요.",
+      "lang": "ko",
+      "tag_status": "confirmed",
+      "taxonomy_version": "1.0.0"
+    },
+    {
+      "opinion_id": "O-0003",
+      "session_id": "S-0001",
+      "is_sample": true,
+      "member_nickname": "오버핏러",
+      "source": "offline",
+      "overall": 5,
+      "stance": "positive",
+      "aspects": {
+        "fit": 5,
+        "design": 4
+      },
+      "reasons": [
+        "comfort",
+        "easy_styling"
+      ],
+      "purchase_intent": "would_buy",
+      "changed": false,
+      "quote_consent": false,
+      "comment": "후드티 위에 걸쳐도 품이 넉넉해서 데일리로 손이 갈 것 같아요.",
+      "lang": "ko",
+      "tag_status": "confirmed",
+      "taxonomy_version": "1.0.0"
+    },
+    {
+      "opinion_id": "O-0004",
+      "session_id": "S-0001",
+      "is_sample": true,
+      "member_nickname": "패턴노트",
+      "source": "offline",
+      "overall": 2,
+      "stance": "negative",
+      "aspects": {
+        "design": 2,
+        "brand_image": 3
+      },
+      "reasons": [
+        "trend_fit",
+        "rarity"
+      ],
+      "purchase_intent": "would_not_buy",
+      "changed": false,
+      "quote_consent": true,
+      "comment": "요즘 많이 보이는 형태라 이 브랜드만의 이유가 잘 안 보여요.",
+      "lang": "ko",
+      "tag_status": "confirmed",
+      "taxonomy_version": "1.0.0"
+    },
+    {
+      "opinion_id": "O-0005",
+      "session_id": "S-0001",
+      "is_sample": true,
+      "member_nickname": "그린스티치",
+      "source": "offline",
+      "overall": 4,
+      "stance": "positive",
+      "aspects": {
+        "sustainability": 4,
+        "brand_image": 4
+      },
+      "reasons": [
+        "sustainability_reason",
+        "brand_story"
+      ],
+      "purchase_intent": "considering",
+      "changed": true,
+      "quote_consent": true,
+      "comment": "재생 울을 쓴다는 설명을 듣고 생각이 바뀌었어요. 브랜드 이야기가 설득력 있어요.",
+      "lang": "ko",
+      "tag_status": "confirmed",
+      "taxonomy_version": "1.0.0"
+    },
+    {
+      "opinion_id": "O-0006",
+      "session_id": "S-0002",
+      "is_sample": true,
+      "member_nickname": "캠퍼스러너",
+      "source": "video",
+      "overall": 4,
+      "stance": "positive",
+      "aspects": {
+        "fit": 4,
+        "design": 4
+      },
+      "reasons": [
+        "comfort",
+        "everyday_use"
+      ],
+      "purchase_intent": "would_buy",
+      "changed": false,
+      "quote_consent": true,
+      "comment": "강의실 의자에 오래 앉아 있어도 편해서 일주일에 세 번은 입어요.",
+      "lang": "ko",
+      "tag_status": "confirmed",
+      "taxonomy_version": "1.0.0"
+    },
+    {
+      "opinion_id": "O-0007",
+      "session_id": "S-0002",
+      "is_sample": true,
+      "member_nickname": "미니멀K",
+      "source": "video",
+      "overall": 3,
+      "stance": "neutral",
+      "aspects": {
+        "fit": 3,
+        "design": 3
+      },
+      "reasons": [
+        "silhouette",
+        "easy_styling"
+      ],
+      "purchase_intent": "considering",
+      "changed": false,
+      "quote_consent": false,
+      "comment": "상의 길이를 잘 맞춰야 해서 아무 옷이랑 어울리진 않아요.",
+      "lang": "ko",
+      "tag_status": "confirmed",
+      "taxonomy_version": "1.0.0"
+    },
+    {
+      "opinion_id": "O-0008",
+      "session_id": "S-0002",
+      "is_sample": true,
+      "member_nickname": "데님일기",
+      "source": "video",
+      "overall": 5,
+      "stance": "positive",
+      "aspects": {
+        "design": 5
+      },
+      "reasons": [
+        "trend_fit",
+        "silhouette"
+      ],
+      "purchase_intent": "would_buy",
+      "changed": false,
+      "quote_consent": true,
+      "comment": "요즘 캠퍼스에서 가장 많이 보이는 실루엣이고, 스니커즈랑 잘 맞아요.",
+      "lang": "ko",
+      "tag_status": "confirmed",
+      "taxonomy_version": "1.0.0"
+    },
+    {
+      "opinion_id": "O-0009",
+      "session_id": "S-0002",
+      "is_sample": true,
+      "member_nickname": "가을바람",
+      "source": "video",
+      "overall": 2,
+      "stance": "negative",
+      "aspects": {
+        "fit": 2,
+        "material": 3
+      },
+      "reasons": [
+        "comfort",
+        "everyday_use"
+      ],
+      "purchase_intent": "would_not_buy",
+      "changed": true,
+      "quote_consent": true,
+      "comment": "비 오는 날 밑단이 젖어서 처음 생각보다 실용성이 떨어진다고 느꼈어요.",
+      "lang": "ko",
+      "tag_status": "confirmed",
+      "taxonomy_version": "1.0.0"
+    },
+    {
+      "opinion_id": "O-0010",
+      "session_id": "S-0002",
+      "is_sample": true,
+      "member_nickname": "스케치북",
+      "source": "video",
+      "overall": 4,
+      "stance": "positive",
+      "aspects": {
+        "price": 4,
+        "design": 4
+      },
+      "reasons": [
+        "value_for_price",
+        "color"
+      ],
+      "purchase_intent": "considering",
+      "changed": false,
+      "quote_consent": true,
+      "comment": "저렴한 브랜드에도 좋은 색이 많아서 학생한테 부담이 적어요.",
+      "lang": "ko",
+      "tag_status": "confirmed",
+      "taxonomy_version": "1.0.0"
+    }
+  ]
+}

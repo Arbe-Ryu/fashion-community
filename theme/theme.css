@@ -1,0 +1,16 @@
+/* Archive theme v0.1 — 디자인은 이 파일만 바꿔서 교체. 컴포넌트는 var(--*)만 참조. */
+:root{
+  --font-sans:"Pretendard","Inter",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,monospace; /* 메타데이터·ID·날짜 */
+  --fs-xs:12px; --fs-sm:14px; --fs-md:16px; --fs-lg:20px; --fs-xl:28px; --fs-2xl:40px;
+  --lh:1.6; --tracking-meta:0.04em;
+  --bg:#FAFAF8; --surface:#FFFFFF; --ink:#111111; --ink-2:#555555; --ink-3:#8A8A8A;
+  --line:#E2E2DE; --line-strong:#111111; --accent:#1F3DFF; /* 링크·선택 상태만 */
+  --tag-bg:#F1F1EE;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --space-8:32px; --space-12:48px;
+  --radius:0px; /* 저장소 느낌: 모서리 없음 */
+  --border:1px solid var(--line); --border-strong:1px solid var(--line-strong);
+  --container:1200px; --grid-cols:12; --gutter:24px;
+  --motion:0ms; /* 기본 화면은 효과 없음. 랜딩만 별도 허용(추후 결정) */
+}
+@media (max-width:768px){ :root{ --grid-cols:4; --gutter:16px; --fs-2xl:30px; --fs-xl:22px; } }
