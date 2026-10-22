@@ -6,4 +6,4 @@ import type { ArchiveRepo } from "./types";
 
 export const getRepo = (): ArchiveRepo => (isSupabaseConfigured() ? supabaseRepo : demoRepo);
 export * from "./types";
-export { tagCounts, participantCount } from "./filter";
+export { tagCounts, participantCount, displayTags } from "./filter";

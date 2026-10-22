@@ -42,6 +42,10 @@ export interface ArchiveFilters {
   season?: string;
   source?: string;
   q?: string;
+  sort?: "archiveNo" | "date" | "participants" | "title";
+  order?: "asc" | "desc";
+  page?: number;
+  pageSize?: number;
 }
 export interface TagDef { id?: string; axis: TagAxis; key: string; deprecated: boolean }
 

@@ -4,5 +4,4 @@
 **Done** 예시 세션 2개가 보이고 `?aspect=sustainability`, `?topicType=theme` 등 필터 동작 · 모바일(≤768px)에서 행이 카드 · 태그는 라벨 번역, suggested 는 점선.
 
 ## Status
-- **여기까지 됨**: 표·필터(GET 쿼리)·데모/Supabase 공통 필터·반응형 카드. 데모에서 필터 검증 완료.
-- **여기부터 Antigravity**: 열 **정렬** · 데이터가 많아지면 필터를 Supabase 쿼리로 이전(현재 최근 200세션 메모리 필터) · 페이지네이션 · 표 태그 열을 confirmed 기준으로 표시할지 결정.
+- **완료 (Done)**: 표 헤더 열(번호, 날짜, 인원, 제목) 클릭 정렬(오름차순/내림차순, 지시자 표시) 연동 · 페이지네이션(이전/다음, 페이지 번호 네비게이션) 구현 완료 · 표 태그 열에 `confirmed` 태그 우선 및 `suggested` 점선 구분 표시(`displayTags`) 반영 · `npm run typecheck && npm run build` 통과.

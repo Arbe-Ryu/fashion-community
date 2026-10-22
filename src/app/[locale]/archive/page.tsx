@@ -14,9 +14,22 @@ export default async function ArchivePage({ params, searchParams }: {
   const { locale } = await params;
   setRequestLocale(locale);
   const sp = await searchParams;
+  const sortVal = pick(sp.sort);
+  const orderVal = pick(sp.order);
+  const pageVal = Number(pick(sp.page));
+
   const filters: ArchiveFilters = {
-    topicType: pick(sp.topicType), topic: pick(sp.topic), aspect: pick(sp.aspect), reason: pick(sp.reason),
-    season: pick(sp.season), source: pick(sp.source), q: pick(sp.q),
+    topicType: pick(sp.topicType),
+    topic: pick(sp.topic),
+    aspect: pick(sp.aspect),
+    reason: pick(sp.reason),
+    season: pick(sp.season),
+    source: pick(sp.source),
+    q: pick(sp.q),
+    sort: sortVal === "archiveNo" || sortVal === "date" || sortVal === "participants" || sortVal === "title" ? sortVal : "date",
+    order: orderVal === "asc" || orderVal === "desc" ? orderVal : undefined,
+    page: Number.isInteger(pageVal) && pageVal > 0 ? pageVal : 1,
+    pageSize: 10,
   };
   const repo = getRepo();
   const [sessions, topics] = await Promise.all([repo.listSessions(filters), repo.listTopics()]);
@@ -50,6 +63,8 @@ export default async function ArchivePage({ params, searchParams }: {
           {select("reason", t("reason"), TAG_AXES.reason.map((v) => ({ value: v, label: tg(`reason.${v}`) })))}
           {select("season", t("season"), TAG_AXES.season.map((v) => ({ value: v, label: tg(`season.${v}`) })))}
           {select("source", t("source"), SOURCES.map((v) => ({ value: v, label: ts(v) })))}
+          {filters.sort && <input type="hidden" name="sort" value={filters.sort} />}
+          {filters.order && <input type="hidden" name="order" value={filters.order} />}
           <div className="row"><button className="btn btn-primary" type="submit">{t("apply")}</button><a className="small" href="?">{t("clear")}</a></div>
         </form>
       </aside>
@@ -58,7 +73,7 @@ export default async function ArchivePage({ params, searchParams }: {
           <h1>{t("title")}</h1>
           <span className="meta">{t("count", { count: sessions.length })}</span>
         </div>
-        <ArchiveTable sessions={sessions} />
+        <ArchiveTable sessions={sessions} filters={filters} />
       </section>
     </div>
   );
