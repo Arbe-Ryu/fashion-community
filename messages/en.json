@@ -65,7 +65,15 @@
   "suggested": "suggested",
   "confirmed": "confirmed",
   "original": "Original",
-  "privateParticipants": "{count} private participants (aggregates only)"
+  "privateParticipants": "{count} private participants (aggregates only)",
+  "carouselSummary": "Instagram Carousel Summary",
+  "participantsBreakdown": "Participants Breakdown",
+  "averageScore": "Average Score",
+  "stanceRatio": "Stance Ratio",
+  "topReasons": "Top 3 Reason Tags",
+  "featuredQuotes": "Featured Quotes (Consent Granted)",
+  "noQuotes": "No quotes with consent granted.",
+  "aspectAccordion": "Aspect Accordion (Mobile View)"
  },
  "source": {
   "offline": "Offline",

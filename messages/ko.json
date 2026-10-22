@@ -65,7 +65,15 @@
   "suggested": "제안",
   "confirmed": "확정",
   "original": "원문",
-  "privateParticipants": "비공개 참여자 {count}명 (집계에만 포함)"
+  "privateParticipants": "비공개 참여자 {count}명 (집계에만 포함)",
+  "carouselSummary": "인스타그램 캐러셀 요약 (콘텐츠용)",
+  "participantsBreakdown": "참여자 구성",
+  "averageScore": "평균 점수",
+  "stanceRatio": "입장 비율",
+  "topReasons": "많이 나온 이유 TOP 3",
+  "featuredQuotes": "대표 의견 인용 (인용 동의)",
+  "noQuotes": "인용 동의된 의견이 없습니다.",
+  "aspectAccordion": "측면별 모바일 아코디언"
  },
  "source": {
   "offline": "오프라인",
