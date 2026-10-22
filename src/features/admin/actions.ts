@@ -195,3 +195,23 @@ export async function deprecateTag(fd: FormData): Promise<void> {
     revalidatePath("/[locale]/admin", "page");
   } catch { /* noop */ }
 }
+
+const decideTopicSchema = z.object({
+  topicId: z.uuid(),
+  decision: z.enum(["approve", "reject"]),
+});
+
+export async function decideTopic(fd: FormData): Promise<void> {
+  const p = decideTopicSchema.safeParse(Object.fromEntries(fd));
+  if (!p.success) return;
+  try {
+    const sb = await adminClient();
+    if (p.data.decision === "approve") {
+      await sb.from("topics").update({ status: "approved" }).eq("id", p.data.topicId);
+    } else {
+      await sb.from("topics").delete().eq("id", p.data.topicId);
+    }
+    revalidatePath("/[locale]/admin", "page");
+    revalidatePath("/[locale]/write", "page");
+  } catch { /* noop */ }
+}

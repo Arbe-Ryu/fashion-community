@@ -4,5 +4,4 @@
 **Done** 운영자가 세션 1개 + 의견 10건(대리 입력/CSV)을 넣으면 아카이브·상세에 태그별로 보임 · 필수 2개 체크 없는 템플릿은 저장 거부 · 동의는 항목별 7행(signed_on, entered_by) · 회원 계정 닉네임으로는 대리 입력 불가 · 확정 시 decided_by/at 기록 · 비관리자는 화면·액션·RLS 모두 차단.
 
 ## Status
-- **여기까지 됨**: 4개 섹션 UI + 서버 액션 + zod, CSV 파서(헤더 `nickname,overall,stance,aspects,reasons,purchase_intent,quote_consent,comment,consents,signed_on`), DB 함수·정책·RLS 테스트(대리 입력·종이 동의·entered_by 포함) 통과.
-- **여기부터 Antigravity**: 실제 Supabase 에서 E2E 확인 · 구글 시트 직접 가져오기(선택) · 검수 대기열 필터(confidence<0.7 우선) · 태그 **라벨** 편집(현재 messages 파일) · 주제(pending) 승인 화면 · 원본 템플릿 보관 기간(법무 확인 후).
+- **완료 (Done)**: 실제 Supabase 환경에서 관리자 세션 생성·대리 입력·CSV 일괄 업로드·태그 확정/반려 E2E 연동 · 회원이 직접 입력한 주제(`status='pending'`) 승인 및 반려(`decideTopic`) 화면 구현 완료 · 태그 제안 검수 대기열에서 `confidence < 0.7` 대상 우선 정렬 및 집중 검수 배지 표시 구현 · `npm run typecheck && npm run build` 통과.

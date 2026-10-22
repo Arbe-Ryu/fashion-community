@@ -233,6 +233,15 @@
   "signedOn": "Date on template",
   "paperConsents": "Consent checks on the template (method: paper_template)",
   "save": "Save",
+  "pendingTopics": "Pending Topics Approval",
+  "noPendingTopics": "No topics pending approval.",
+  "topicType": "Type",
+  "topicName": "Topic name",
+  "approve": "Approve",
+  "confidence": "Confidence",
+  "lowConfidenceOnly": "Prioritize confidence < 0.7",
+  "allConfidence": "Show all",
+  "needsReview": "Needs Review (<70%)",
   "bulkConsentHint": "Consent columns: consents=terms_of_service|age_14_plus|quote_consent… , signed_on=YYYY-MM-DD"
  },
  "errors": {

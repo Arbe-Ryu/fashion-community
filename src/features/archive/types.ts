@@ -1,7 +1,7 @@
 import type { PurchaseIntent, Source, Stance, TagAxis, TagStatus, TopicType } from "@/features/taxonomy/keys";
 
-export interface Topic { id: string; topicType: TopicType; name: string; slug: string; isSample: boolean }
-export interface OpinionTag { tagId?: string; axis: TagAxis; key: string; score: number | null; status: TagStatus; origin: string }
+export interface Topic { id: string; topicType: TopicType; name: string; slug: string; status?: "pending" | "approved"; isSample: boolean }
+export interface OpinionTag { tagId?: string; axis: TagAxis; key: string; score: number | null; status: TagStatus; origin: string; confidence?: number | null }
 export interface Opinion {
   id: string;
   sessionId: string | null;
@@ -51,5 +51,6 @@ export interface ArchiveRepo {
   listSessions(filters?: ArchiveFilters): Promise<Session[]>;
   getSession(archiveNo: string): Promise<Session | null>;
   listTopics(): Promise<Topic[]>;
+  listPendingTopics?(): Promise<Topic[]>;
   listTags(): Promise<TagDef[]>;
 }

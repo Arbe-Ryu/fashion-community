@@ -8,16 +8,16 @@ const SESSION_SELECT = `id, archive_no, title, format, held_on, summary, summary
   topic:topics(id, topic_type, name, slug, is_sample),
   opinions(id, session_id, topic_id, source, author_pid, entered_by, body, lang, overall, stance, purchase_intent, changed,
     quote_consent, is_sample, created_at, member:members(nickname),
-    opinion_tags(tag_id, score, status, origin, tag:tags(axis, key)))`;
+    opinion_tags(tag_id, score, status, origin, confidence, tag:tags(axis, key)))`;
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-const toTopic = (t: any): Topic => ({ id: t.id, topicType: t.topic_type, name: t.name, slug: t.slug, isSample: t.is_sample });
+const toTopic = (t: any): Topic => ({ id: t.id, topicType: t.topic_type, name: t.name, slug: t.slug, status: t.status, isSample: t.is_sample });
 const toOpinion = (o: any): Opinion => ({
   id: o.id, sessionId: o.session_id, topicId: o.topic_id, source: o.source, authorPid: o.author_pid,
   nickname: o.member?.nickname ?? null, enteredBy: o.entered_by ?? null, body: o.body, lang: o.lang, overall: o.overall, stance: o.stance,
   purchaseIntent: o.purchase_intent, changed: o.changed, quoteConsent: o.quote_consent, isSample: o.is_sample,
   createdAt: o.created_at,
-  tags: (o.opinion_tags ?? []).map((t: any) => ({ tagId: t.tag_id, axis: t.tag.axis, key: t.tag.key, score: t.score, status: t.status, origin: t.origin })),
+  tags: (o.opinion_tags ?? []).map((t: any) => ({ tagId: t.tag_id, axis: t.tag.axis, key: t.tag.key, score: t.score, status: t.status, origin: t.origin, confidence: t.confidence ?? null })),
 });
 const toSession = (s: any): Session => ({
   id: s.id, archiveNo: s.archive_no, title: s.title, topic: toTopic(s.topic), format: s.format, heldOn: s.held_on,
@@ -43,7 +43,12 @@ export const supabaseRepo: ArchiveRepo = {
   },
   async listTopics() {
     const sb = (await getSupabase())!;
-    const { data } = await sb.from("topics").select("id, topic_type, name, slug, is_sample").order("name");
+    const { data } = await sb.from("topics").select("id, topic_type, name, slug, status, is_sample").order("name");
+    return (data ?? []).map(toTopic);
+  },
+  async listPendingTopics() {
+    const sb = (await getSupabase())!;
+    const { data } = await sb.from("topics").select("id, topic_type, name, slug, status, is_sample").eq("status", "pending").order("created_at", { ascending: false });
     return (data ?? []).map(toTopic);
   },
   async listTags() {

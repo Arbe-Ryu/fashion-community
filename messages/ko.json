@@ -233,6 +233,15 @@
   "signedOn": "템플릿 기재일",
   "paperConsents": "템플릿 동의 체크 결과 (method: paper_template)",
   "save": "저장",
+  "pendingTopics": "주제 승인 대기",
+  "noPendingTopics": "승인 대기 중인 주제가 없습니다.",
+  "topicType": "유형",
+  "topicName": "주제명",
+  "approve": "승인",
+  "confidence": "신뢰도",
+  "lowConfidenceOnly": "신뢰도 0.7 미만 우선 표시",
+  "allConfidence": "전체 보기",
+  "needsReview": "집중 검수 대상",
   "bulkConsentHint": "동의 열: consents=terms_of_service|age_14_plus|quote_consent… , signed_on=YYYY-MM-DD"
  },
  "errors": {

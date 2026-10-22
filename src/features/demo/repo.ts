@@ -80,6 +80,9 @@ export const demoRepo: ArchiveRepo = {
   async listTopics() {
     return [...new Map(sessions.map((s) => [s.topic.id, s.topic])).values()];
   },
+  async listPendingTopics() {
+    return [];
+  },
   async listTags() {
     return Object.entries(TAG_AXES).flatMap(([axis, keys]) =>
       (keys as readonly string[]).map((key): TagDef => ({ axis: axis as TagAxis, key, deprecated: false })),
