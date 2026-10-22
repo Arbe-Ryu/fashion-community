@@ -85,3 +85,15 @@ export async function updateConsents(_: FormState, formData: FormData): Promise<
   if (error) return { error: "invalid" };
   return { ok: true, message: "saved" };
 }
+
+export async function updateMemberLocale(locale: string): Promise<{ ok: boolean; error?: string }> {
+  const parsed = z.enum(siteConfig.locales).safeParse(locale);
+  if (!parsed.success) return { ok: false, error: "invalid_locale" };
+  const sb = await getSupabase();
+  if (!sb) return { ok: true }; // demo mode
+  const member = await getCurrentMember();
+  if (!member) return { ok: true }; // guest
+  const { error } = await sb.from("members").update({ locale: parsed.data }).eq("pid", member.pid);
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
+}

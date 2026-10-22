@@ -43,6 +43,7 @@ export function OpinionForm({ sessions, topics, locale }: Props) {
   const [selectedReasons, setSelectedReasons] = useState<string[]>([]);
   const [reasonOther, setReasonOther] = useState("");
   const [body, setBody] = useState("");
+  const [lang, setLang] = useState<string>(locale);
   const [purchaseIntent, setPurchaseIntent] = useState<string>("");
   const [changed, setChanged] = useState(false);
   const [quoteConsent, setQuoteConsent] = useState(false);
@@ -238,7 +239,8 @@ export function OpinionForm({ sessions, topics, locale }: Props) {
           <select
             name="lang"
             className="field"
-            defaultValue={locale}
+            value={lang}
+            onChange={(e) => setLang(e.target.value)}
             style={{ maxWidth: "calc(var(--space-12) * 2)" }}
           >
             {siteConfig.locales.map((l) => (
@@ -325,6 +327,7 @@ export function OpinionForm({ sessions, topics, locale }: Props) {
           <div className="row" style={{ justifyContent: "space-between", alignItems: "center" }}>
             <span className="strong" translate="no">{displayTopicName}</span>
             <span className="meta">
+              <span className="tag-chip tag-lang" style={{ marginRight: "var(--space-2)" }}>{lang.toUpperCase()}</span>
               ★ {overall}/5 · <span className="tag-chip">{st(stance as "positive")}</span>
             </span>
           </div>

@@ -46,6 +46,12 @@ npm run dev          # http://localhost:3000/ko , /en
 | 태그 | 관리자 화면(추가·사용 중지) + 라벨은 `messages/*.json` 의 `tags.<axis>.<key>` |
 | 예시 데이터 | `supabase/seed/sample_data.json` 수정 → `npm run seed:gen` 으로 `seed.sql` 재생성 |
 
+### 새 언어(로케일) 추가 절차
+1. `messages/en.json` (또는 `ko.json`)을 복제하여 `messages/<신규코드>.json` (예: `ja.json`)을 생성하고 키에 맞추어 번역합니다.
+2. `src/config/site.ts`의 `locales` 배열에 새 언어 코드를 추가합니다 (`locales: ["ko", "en", "ja"] as const`).
+3. `npm run check:i18n` 스크립트를 실행하여 누락된 키가 없는지 검증합니다.
+4. `npm run typecheck && npm run build`를 실행하여 컴파일 및 정적 라우트 생성을 확인합니다.
+
 ## 7. 보안 요약
 - 모든 쓰기는 서버 액션 + zod 검증, DB 는 모든 테이블 RLS. 이메일·구글 ID 는 `private` 스키마(API 비노출), 화면엔 닉네임 + 가명 ID 만.
 - 탈퇴 시 신원 삭제, 의견은 집계에만 남고 공개 화면·인용에서 제외. 인용은 `quote_consent` 인 의견만.

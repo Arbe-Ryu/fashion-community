@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start -p 3000",
     "typecheck": "tsc --noEmit",
+    "check:i18n": "node scripts/check-messages.mjs",
     "seed:gen": "node scripts/gen-seed.mjs",
     "test:rls": "bash supabase/tests/run_local.sh"
   },

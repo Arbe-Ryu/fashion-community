@@ -4,5 +4,5 @@
 **Done** `/ko/...` ↔ `/en/...` 전환 · `<html lang>` 정확 · ko/en 메시지 키 동일(누락 0) · 의견 원문 옆 `KO/EN` 표시 · 새 언어 추가 절차 README 에 있음.
 
 ## Status
-- **여기까지 됨**: next-intl 라우팅·토글·ko/en 메시지(키 일치 확인)·lang 속성·브랜드명 translate="no".
-- **여기부터 Antigravity**: 메시지 키 누락 검사 스크립트(CI) · 언어 선택을 members.locale 에 저장 · 클라이언트로 보내는 메시지를 필요한 네임스페이스로 줄이기 · (나중) 원문 번역본 별도 필드.
+- [x] Done (Antigravity)
+- **완료 항목**: next-intl 라우팅·토글·ko/en 메시지(키 일치 확인)·lang 속성·브랜드명 translate="no" · 메시지 키 누락 검사 스크립트(`scripts/check-messages.mjs`, `npm run check:i18n`) · 언어 선택 시 `members.locale` 업데이트 Server Action 연동 · 클라이언트 번들 메시지 네임스페이스 최적화 (`NextIntlClientProvider messages={clientMessages}`) · 의견 원문 및 미리보기 `KO/EN` 뱃지 표시 · 새 언어 추가 상세 절차 README 추가.
